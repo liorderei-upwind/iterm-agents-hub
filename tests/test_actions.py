@@ -1,3 +1,4 @@
+import shlex
 import json
 import shutil
 import signal
@@ -26,7 +27,7 @@ def make_row(tmp_path: Path, live: bool, tty: str | None = "ttys002") -> Row:
 def calls(monkeypatch):
     rec = {"focus": [], "new_tab": []}
     monkeypatch.setattr(actions.iterm, "focus", lambda tty: rec["focus"].append(tty) or True)
-    monkeypatch.setattr(actions.iterm, "new_tab", lambda cwd, cmd: rec["new_tab"].append((cwd, cmd)))
+    monkeypatch.setattr(actions.iterm, "new_tab", lambda cwd, argv, label=None: rec["new_tab"].append((cwd, shlex.join(argv))))
     return rec
 
 
@@ -50,7 +51,7 @@ def test_resume_missing_cwd_uses_home(tmp_path, calls):
 
 def test_go_to_no_tty_message(tmp_path, calls):
     msg = actions.go_to(make_row(tmp_path, live=True, tty=None))
-    assert msg == "Session runs outside iTerm (pid 4242)"
+    assert msg == "Session runs outside iTerm and Rex (pid 4242)"
     assert calls["focus"] == []
 
 

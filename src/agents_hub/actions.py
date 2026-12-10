@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import os
-import shlex
 import signal
 from pathlib import Path
 
@@ -17,11 +16,11 @@ def go_to(row: Row) -> str:
     if row.live is None:
         retVal = "Session is not running"
     elif row.live.tty is None:
-        retVal = f"Session runs outside iTerm (pid {row.live.pid})"
+        retVal = f"Session runs outside iTerm and Rex (pid {row.live.pid})"
     elif iterm.focus(row.live.tty):
         retVal = f"Went to {row.title}"
     else:
-        retVal = f"No iTerm tab found for {row.live.tty}"
+        retVal = f"No iTerm or Rex tab found for {row.live.tty}"
     return retVal
 
 
@@ -30,7 +29,7 @@ def resume(row: Row) -> str:
         retVal = go_to(row)
     else:
         cwd = row.meta.cwd if row.meta.cwd and Path(row.meta.cwd).is_dir() else str(Path.home())
-        iterm.new_tab(cwd, f"claude --resume {shlex.quote(row.meta.session_id)}")
+        iterm.new_tab(cwd, ["claude", "--resume", row.meta.session_id], label=row.title)
         retVal = f"Resumed {row.title}"
     return retVal
 

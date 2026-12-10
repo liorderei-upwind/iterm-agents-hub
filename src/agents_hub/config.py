@@ -27,6 +27,11 @@ class Paths:
     def lock_file(self) -> Path:
         return self.cache_dir / "hub.lock"
 
+    @property
+    def rex_lock_file(self) -> Path:
+        """The lock of the hub that runs in Rex. A hub in iTerm2 uses lock_file."""
+        return self.cache_dir / "hub-rex.lock"
+
 
 def default_paths() -> Paths:
     return Paths(Path.home() / ".claude", Path.home() / ".cache" / "agents-hub")

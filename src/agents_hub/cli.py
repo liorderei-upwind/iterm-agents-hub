@@ -1,11 +1,11 @@
-"""Entry point for `agents`: one hub per machine; a second call jumps to the open hub."""
+"""Entry point for `agents`: one hub per terminal app (Rex, iTerm2); a second call jumps to the open hub."""
 from __future__ import annotations
 
 import fcntl
 import os
 import sys
 
-from agents_hub import iterm
+from agents_hub import iterm, rexterm
 from agents_hub.app import HubApp
 from agents_hub.config import default_paths
 
@@ -13,7 +13,8 @@ from agents_hub.config import default_paths
 def main() -> None:
     paths = default_paths()
     paths.cache_dir.mkdir(parents=True, exist_ok=True)
-    fd = os.open(paths.lock_file, os.O_RDWR | os.O_CREAT, 0o600)
+    lock_file = paths.rex_lock_file if rexterm.in_rex() else paths.lock_file
+    fd = os.open(lock_file, os.O_RDWR | os.O_CREAT, 0o600)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:

@@ -18,6 +18,16 @@ State      Title                                   Tab    Model     Effort  Toke
            Process job crash in prod                      opus-5.5                  2026-11-10 11:19  ~/git/work/flink
 ```
 
+### Rex
+
+The hub also works in Rex. It uses the `rex` CLI:
+
+- The **Tab** column shows `<rex session>:t<tab>` for sessions in Rex and `w<window>:t<tab>` for sessions in iTerm2.
+- `Enter` on a live Rex session goes to its Rex tab.
+- `Enter` on a closed session opens a new tab in the app where the hub runs (Rex or iTerm2).
+
+The hub finds a session's Rex pane from the `REX_BLOCK` variable that Rex puts in each pane's environment.
+
 ---
 
 ## Requirements
@@ -85,7 +95,7 @@ agents-hub does not change Claude Code's settings or hooks, so an uninstall leav
 | `a` | Show all sessions, also sessions that a script started (`claude -p`, SDK) |
 | `q` | Quit |
 
-Only one hub runs at a time. If you type `agents` when a hub is already open, iTerm goes to the tab of that hub.
+One hub runs in each app: one in Rex and one in iTerm2. If you type `agents` when a hub is already open in the same app, that app goes to the tab of that hub.
 
 ### Columns
 
@@ -123,7 +133,8 @@ osascript (AppleScript)                          ──►  iTerm tabs (tty → 
 | File | Content |
 |---|---|
 | `~/.cache/agents-hub/index.json` | The index cache. You can delete it at any time |
-| `~/.cache/agents-hub/hub.lock` | The single-instance lock and the tty of the open hub |
+| `~/.cache/agents-hub/hub.lock` | The single-instance lock and the tty of the open hub in iTerm2 |
+| `~/.cache/agents-hub/hub-rex.lock` | The same for the open hub in Rex |
 | `~/.claude/projects/…/<id>.jsonl` | Only on **rename**: one appended `custom-title` line |
 
 ---
